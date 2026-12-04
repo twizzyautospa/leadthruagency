@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Marketing Health Assessment | LeadThru</title>
+<meta name="description" content="Answer a few quick questions and get your Marketing Health Score, plus a breakdown of where your business is leaking leads and how to fix it. Takes under a minute.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#040604">
+<meta property="og:title" content="Free Marketing Health Assessment | LeadThru">
+<meta property="og:description" content="Get your Marketing Health Score in under 60 seconds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#040604;--panel:#0B0F0A;--panel-2:#101610;--rule:#1C241A;--rule-hi:#2A3526;
+  --green:#7CC521;--green-hi:#A3E635;--green-dim:#4A7A16;--white:#F2F5EF;--muted:#8B9484;--muted-2:#5E665A;
+  --amber:#F5B83D;--red:#F0603F;
+  --display:'Archivo','Helvetica Neue',Arial,sans-serif;
+  --body:'Inter','Helvetica Neue',Arial,sans-serif;
+  --mono:'IBM Plex Mono',Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--ink);color:var(--white);font-family:var(--body);font-size:16px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(620px 380px at 50% 4%,rgba(124,197,33,.16),transparent 70%),
+    linear-gradient(rgba(124,197,33,.045) 1px,transparent 1px) 0 0/56px 56px,
+    linear-gradient(90deg,rgba(124,197,33,.045) 1px,transparent 1px) 0 0/56px 56px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 75% at 50% 20%,#000 30%,transparent 100%);
+          mask-image:radial-gradient(ellipse 90% 75% at 50% 20%,#000 30%,transparent 100%)}
+button{font:inherit;color:inherit}
+a{color:inherit}
+
+/* header + progress */
+.top{position:sticky;top:0;z-index:5;background:rgba(4,6,4,.82);backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.topin{max-width:1080px;margin:0 auto;padding:0 20px;height:62px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand svg{width:24px;height:24px;filter:drop-shadow(0 0 10px rgba(124,197,33,.5))}
+.brand .wm{font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:-.03em}
+.brand .wm span{color:var(--green)}
+.pct{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.pct b{color:var(--green);font-weight:500}
+.bar{height:3px;background:var(--rule)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green-dim),var(--green-hi));
+  box-shadow:0 0 14px rgba(124,197,33,.7);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+
+/* stage */
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:44px 20px 80px}
+.screen{display:none;text-align:center}
+.screen.on{display:block;animation:in .42s cubic-bezier(.2,.8,.2,1) both}
+@keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--green-hi);border:1px solid var(--rule-hi);background:rgba(124,197,33,.07);
+  padding:8px 14px;border-radius:99px;margin-bottom:26px}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(40px,9vw,76px);line-height:.98;letter-spacing:-.035em;
+  text-transform:uppercase;margin:0 0 22px}
+h1 em,h2 em{font-style:normal;color:var(--green)}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(27px,5.4vw,42px);line-height:1.1;letter-spacing:-.03em;margin:0 0 12px}
+.sub{color:var(--muted);max-width:540px;margin:0 auto 30px;font-size:16px}
+.qn{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);margin-bottom:14px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--display);font-weight:700;
+  font-size:17px;letter-spacing:-.01em;padding:18px 34px;border-radius:3px;background:var(--green);color:#06120A;
+  border:1px solid var(--green);cursor:pointer;text-decoration:none;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.btn:hover{background:var(--green-hi);border-color:var(--green-hi);transform:translateY(-2px);box-shadow:0 12px 34px -12px rgba(124,197,33,.65)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+.btn.ghost{background:transparent;color:var(--muted);border-color:var(--rule-hi);padding:18px 20px}
+.btn.ghost:hover{color:var(--white);border-color:var(--muted-2);background:transparent;box-shadow:none;transform:none}
+.trust{margin-top:26px;font-size:13px;color:var(--muted)}
+.trust b{color:var(--green);font-weight:500}
+
+/* answer buttons */
+.opts{display:grid;gap:10px;max-width:520px;margin:0 auto;text-align:left}
+.opts.grid{grid-template-columns:repeat(2,1fr);max-width:560px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;padding:17px 18px;background:var(--panel);
+  border:1px solid var(--rule-hi);border-radius:10px;cursor:pointer;font-size:16px;font-weight:500;text-align:left;
+  transition:transform .15s ease,border-color .15s ease,background .15s ease,box-shadow .15s ease}
+.opt .em{font-size:24px;line-height:1;flex:0 0 auto;width:30px;text-align:center;transition:transform .2s ease}
+.opt .ck{margin-left:auto;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--rule-hi);flex:0 0 auto;
+  display:grid;place-items:center;font-size:12px;color:#06120A;transition:all .15s ease}
+.opt:hover{border-color:var(--green);background:var(--panel-2);transform:translateY(-2px)}
+.opt:hover .em{transform:scale(1.18) rotate(-6deg)}
+.opt:active{transform:scale(.985)}
+.opt.sel{border-color:var(--green);background:rgba(124,197,33,.1);box-shadow:0 0 0 1px var(--green),0 10px 30px -14px rgba(124,197,33,.6)}
+.opt.sel .ck{background:var(--green);border-color:var(--green)}
+.opt.sel .ck::after{content:"✓";font-weight:700}
+.opts.grid .opt{flex-direction:column;align-items:center;text-align:center;gap:8px;padding:20px 10px;font-size:15px}
+.opts.grid .opt .ck{position:absolute;top:10px;right:10px;margin:0}
+.opts.grid .opt{position:relative}
+.opts.grid .opt .em{font-size:30px;width:auto}
+.row{display:flex;gap:10px;justify-content:center;margin-top:24px}
+.hint{font-size:13px;color:var(--red);min-height:20px;margin-top:10px}
+
+/* analyzing */
+.spin{width:74px;height:74px;margin:10px auto 26px;border-radius:50%;border:3px solid var(--rule-hi);
+  border-top-color:var(--green);animation:sp 0.9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.checks{list-style:none;padding:0;margin:26px auto 0;max-width:340px;text-align:left;display:grid;gap:12px}
+.checks li{display:flex;gap:12px;align-items:center;color:var(--muted-2);font-size:15px;transition:color .3s}
+.checks li::before{content:"";width:18px;height:18px;border-radius:50%;border:1.5px solid var(--rule-hi);flex:0 0 auto;
+  display:grid;place-items:center;font-size:11px;color:#06120A;transition:all .3s}
+.checks li.ok{color:var(--white)}
+.checks li.ok::before{content:"✓";background:var(--green);border-color:var(--green);font-weight:700}
+
+/* form */
+.form{max-width:440px;margin:0 auto;display:grid;gap:10px}
+.form input{width:100%;padding:17px 18px;background:var(--panel);border:1px solid var(--rule-hi);border-radius:10px;
+  color:var(--white);font:inherit;font-size:16px;outline:none;transition:border-color .15s,box-shadow .15s}
+.form input::placeholder{color:var(--muted-2)}
+.form input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(124,197,33,.18)}
+.form input.bad{border-color:var(--red)}
+.fine{font-size:12.5px;color:var(--muted-2);margin-top:16px}
+
+/* result */
+.ring{position:relative;width:210px;height:210px;margin:0 auto 18px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:10}
+.ring .bg{stroke:var(--rule)}
+.ring .fg{stroke:var(--tier,var(--green));stroke-linecap:round;stroke-dasharray:578;stroke-dashoffset:578;
+  transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 10px var(--tier,var(--green)))}
+.ring .num{position:absolute;inset:0;display:grid;place-content:center;font-family:var(--display);font-weight:900;
+  font-size:74px;letter-spacing:-.04em;line-height:1}
+.ring .num small{display:block;font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.14em;color:var(--muted);margin-top:4px}
+.tier{display:inline-block;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--tier);border:1px solid var(--tier);padding:7px 14px;border-radius:99px;margin-bottom:18px}
+.leaks{display:grid;gap:10px;text-align:left;margin:26px 0 34px}
+.leak{display:flex;gap:14px;padding:16px 18px;background:var(--panel);border:1px solid var(--rule-hi);border-radius:10px}
+.leak .em{font-size:22px;line-height:1.2}
+.leak b{display:block;font-family:var(--display);font-weight:700;font-size:16px;margin-bottom:2px}
+.leak span{color:var(--muted);font-size:14.5px}
+.final{border:1px solid var(--green-dim);background:linear-gradient(180deg,rgba(124,197,33,.09),rgba(124,197,33,.02));
+  border-radius:14px;padding:28px 18px 20px}
+.final .badge{margin-bottom:16px}
+.final h2{font-size:clamp(24px,4.6vw,34px)}
+.final .sub{margin-bottom:20px;font-size:15px}
+#calbox{min-height:520px;border-radius:10px;overflow:hidden;background:var(--panel);position:relative}
+.calload{position:absolute;inset:0;display:grid;place-content:center;gap:14px;color:var(--muted);font-size:14px;text-align:center}
+.calload a{color:var(--green)}
+.notnow{background:none;border:0;color:var(--muted-2);font-size:14px;text-decoration:underline;text-underline-offset:3px;
+  cursor:pointer;margin-top:20px;padding:8px}
+.notnow:hover{color:var(--muted)}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(2,4,2,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  display:grid;place-items:center;padding:20px;animation:in .25s ease both}
+.mbox{max-width:480px;width:100%;background:var(--panel);border:1px solid var(--green-dim);border-radius:14px;padding:32px 24px 22px;
+  text-align:center;box-shadow:0 30px 80px -20px rgba(124,197,33,.35)}
+.mbox h2{font-size:clamp(23px,5vw,30px)}
+.mbox .sub{font-size:15px;margin-bottom:22px}
+.mrow{display:grid;gap:4px;justify-items:center}
+.mrow .btn{width:100%}
+.mrow .notnow{margin-top:8px}
+.big{font-size:60px;line-height:1;margin-bottom:16px}
+footer{position:relative;z-index:1;text-align:center;color:var(--muted-2);font-size:12px;padding:0 20px 34px}
+
+@media (max-width:520px){
+  main{padding-top:30px}
+  .pct span{display:none}
+  .opt{padding:15px 14px;font-size:15px}
+  .ring{width:180px;height:180px}.ring .num{font-size:62px}
+  .final{padding:22px 10px 14px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="topin">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M22 8 L40 18 L40 62 L64 62 L64 44 L92 68 L64 92 L64 74 L22 74 Z" fill="#7CC521"/></svg>
+      <span class="wm">Lead<span>Thru</span></span>
+    </a>
+    <div class="pct" id="pct" aria-live="polite"><span>Assessment </span><b id="pctn">0%</b> complete</div>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+</header>
+
+<main id="stage"></main>
+<footer>© LeadThru · Meta ads for GTA service businesses</footer>
+
+<script>
+/* =====================================================================
+   SETTINGS — the only part you need to touch
+   ===================================================================== */
+var WEBHOOK_URL = "https://services.leadconnectorhq.com/hooks/EA4s3OoGzIAn7qsYZvGV/webhook-trigger/c3c36478-2da0-4cc6-aff6-cfee9e06debb";   // HighLevel workflow: "Marketing Health Assessment - quiz leads"
+var SEND_EVENTS = ["quiz_completed"];   // which moments get sent to HighLevel. Others available: "call_declined", "call_booked"
+var BOOKING_URL = "https://cal.com/leadthru-7cycak/strategy-call";
+
+/* Score tiers (score is out of 100) */
+var TIERS = [
+  {max:44,  key:"leaking",      label:"Leaking leads",     color:"#F0603F",
+   line:"You're losing jobs you should be winning. The good news: the fixes are simple, and they stack fast.",
+   email:"Straight talk: your score says a lot of jobs are slipping past you right now. That's not a knock on your work. It means the system that brings work in has gaps, and those gaps are fixable."},
+  {max:69,  key:"inconsistent", label:"Inconsistent flow", color:"#F5B83D",
+   line:"You've got pieces working, but the pipeline isn't predictable yet. A few fixes turn this into steady booked jobs.",
+   email:"You've got real pieces in place, which puts you ahead of most. What's missing is consistency: some months are great, some are quiet. The gaps below are what's between you and a steady pipeline."},
+  {max:100, key:"primed",       label:"Primed to scale",   color:"#7CC521",
+   line:"Your foundation is strong. You're past fixing leaks, it's time to pour fuel on what already works.",
+   email:"Your foundation is solid. You're not fixing a broken system, you're deciding how hard to push a working one. The notes below are where the next level of growth comes from."}
+];
+
+/* ---------------------------------------------------------------------
+   QUESTIONS — edit freely.
+   type "one"  = tap one answer, moves on automatically
+   type "many" = tap all that apply, then Continue
+   pts         = points that answer adds to the score (higher = healthier)
+   For "many" questions: paid answers are worth more, capped at maxPts.
+   Keep each id the same if you only change wording; the breakdown uses them.
+   --------------------------------------------------------------------- */
+var QUESTIONS = [
+  {id:"industry", type:"one", q:"First, what kind of business do you have?", sub:"So we can benchmark you against the right trade.",
+   opts:[
+    {v:"trades",      e:"🔧", t:"Trades (electrical, plumbing, HVAC)", pts:0},
+    {v:"renovation",  e:"🏗️", t:"Renovations / construction",          pts:0},
+    {v:"exteriors",   e:"🏡", t:"Roofing / exteriors / landscaping",    pts:0},
+    {v:"home_care",   e:"🧹", t:"Cleaning / home care / junk removal",  pts:0},
+    {v:"other",       e:"🏢", t:"Other service business",               pts:0}
+   ]},
+  {id:"channels", type:"many", maxPts:25, q:"How are you getting customers right now?", sub:"Tap everything you're actively using.",
+   opts:[
+    {v:"meta",      e:"📘", t:"Meta ads",        pts:9},
+    {v:"google",    e:"🔍", t:"Google ads",      pts:9},
+    {v:"referrals", e:"🗣️", t:"Referrals",       pts:4},
+    {v:"social",    e:"📱", t:"Organic social",  pts:4},
+    {v:"seo",       e:"🌐", t:"Website / SEO",   pts:4},
+    {v:"offline",   e:"🚪", t:"Flyers / signs",  pts:3},
+    {v:"other",     e:"✨", t:"Something else",  pts:3},
+    {v:"none",      e:"🤷", t:"Nothing really",  pts:3, only:true}
+   ]},
+  {id:"frustration", type:"one", q:"What's frustrating you most right now?", sub:"Pick the one that stings the most.",
+   opts:[
+    {v:"not_enough",  e:"📉", t:"Not enough leads coming in",            pts:6},
+    {v:"junk",        e:"🗑️", t:"Leads come in but they're junk",        pts:8},
+    {v:"wasted",      e:"🔥", t:"Spending on ads with nothing to show",  pts:7},
+    {v:"feast",       e:"🎢", t:"Feast or famine, totally unpredictable", pts:8},
+    {v:"no_tracking", e:"🌫️", t:"No idea what's actually working",       pts:9},
+    {v:"flat",        e:"🧱", t:"Growth has flatlined",                  pts:10}
+   ]},
+  {id:"speed", type:"one", q:"When a new lead comes in, how fast do you get back to them?", sub:"Be honest. This one moves your score the most.",
+   opts:[
+    {v:"5min",    e:"⚡", t:"Within 5 minutes",      pts:20},
+    {v:"hour",    e:"⏱️", t:"Within the hour",       pts:14},
+    {v:"sameday", e:"📅", t:"Same day, usually",     pts:8},
+    {v:"slow",    e:"🐢", t:"Next day or whenever I can", pts:3}
+   ]},
+  {id:"creative", type:"one", q:"What do people see when they find you online?", sub:"Your content is your first impression.",
+   opts:[
+    {v:"video",  e:"🎬", t:"Real video of our crew and our jobs", pts:20},
+    {v:"photos", e:"📸", t:"A few job photos",                    pts:12},
+    {v:"stock",  e:"🖼️", t:"Mostly stock or AI images",           pts:6},
+    {v:"none",   e:"👻", t:"Not much of anything",                pts:2}
+   ]}
+];
+/* ===================== end of settings ===================== */
+
+(function(){
+  var stage = document.getElementById('stage'), bar = document.getElementById('bar'), pctn = document.getElementById('pctn');
+  var A = {};                       // answers by question id
+  var lead = {}, result = null, booked = false, calLoaded = false;
+  var leadId = 'lt_' + Date.now().toString(36) + Math.random().toString(36).slice(2,8);
+  var utm = {};
+  try{ new URLSearchParams(location.search).forEach(function(v,k){ if(/^(utm_|fbclid|gclid)/.test(k)) utm[k] = v; }); }catch(e){}
+
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function setPct(p){ bar.style.width = p + '%'; pctn.textContent = p + '%'; }
+  function show(html, p){
+    stage.innerHTML = '<section class="screen on">' + html + '</section>';
+    setPct(p); window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function optOf(q, v){ for(var i=0;i<q.opts.length;i++) if(q.opts[i].v === v) return q.opts[i]; return null; }
+  function label(id){
+    var q = QUESTIONS.filter(function(x){return x.id === id;})[0]; if(!q || A[id] == null) return '';
+    return [].concat(A[id]).map(function(v){ var o = optOf(q,v); return o ? o.t : v; }).join(', ');
+  }
+
+  /* ---------- webhook ---------- */
+  function send(event, extra){
+    var data = {
+      event:event, lead_id:leadId, source:'leadthru-assessment', page:location.origin + location.pathname,
+      submitted_at:new Date().toISOString(),
+      first_name:lead.first_name || '', email:lead.email || '', phone:lead.phone || '', business_name:lead.business_name || '',
+      booked_call:booked, status:booked ? 'booked_call' : (event === 'call_declined' ? 'declined_call' : 'completed_quiz_not_booked')
+    };
+    if(result){
+      data.score = result.score; data.score_tier = result.tier.key; data.score_label = result.tier.label;
+      data.tier_color = result.tier.color; data.tier_message = result.tier.email; data.booking_url = BOOKING_URL;
+      result.leaks.forEach(function(l,i){ var n = i + 1; data['leak_' + n] = l.title; data['leak_' + n + '_emoji'] = l.e; data['leak_' + n + '_body'] = l.body; });
+      data.email_subject = result.subject; data.email_text = result.text;
+    }
+    QUESTIONS.forEach(function(q){ data['answer_' + q.id] = label(q.id); });
+    for(var k in utm) data[k] = utm[k];
+    for(var x in (extra || {})) data[x] = extra[x];
+    if(SEND_EVENTS.indexOf(event) < 0) return;
+    if(!WEBHOOK_URL){ console.warn('[LeadThru assessment] No WEBHOOK_URL set, nothing sent. Payload:', data); return; }
+    var body = JSON.stringify(data);
+    fetch(WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:body,keepalive:true})
+      .catch(function(){ try{ fetch(WEBHOOK_URL,{method:'POST',mode:'no-cors',body:body,keepalive:true}); }catch(e){} });
+  }
+
+  /* ---------- scoring ---------- */
+  function score(){
+    var s = 0, max = 0;                 // scaled so the best possible answers = 100, whatever questions exist
+    QUESTIONS.forEach(function(q){
+      var top = 0, sum = 0;
+      q.opts.forEach(function(o){ top = Math.max(top, o.pts); sum += o.pts; });
+      var cap = q.type === 'many' ? (q.maxPts || sum) : top;
+      max += cap;
+      if(A[q.id] == null) return;
+      if(q.type === 'many'){
+        var t = 0; A[q.id].forEach(function(v){ var o = optOf(q,v); if(o) t += o.pts; });
+        s += Math.min(cap, t);
+      }else{ var o = optOf(q, A[q.id]); if(o) s += o.pts; }
+    });
+    return Math.max(12, Math.min(97, Math.round(max ? s / max * 100 : 0)));
+  }
+  function buildLeaks(){
+    var L = [], ch = A.channels || [], paid = ch.indexOf('meta') > -1 || ch.indexOf('google') > -1;
+    if(A.speed === 'slow' || A.speed === 'sameday')
+      L.push({e:'🐢', title:'Slow follow-up is costing you jobs', body:'Homeowners message a few companies and usually go with whoever answers first. Leads that wait hours go cold. Instant text-back and a call within minutes fixes this.'});
+    if(ch.indexOf('none') > -1 || (!paid && ch.length))
+      L.push({e:'🎲', title:'No engine you control', body:'Without paid ads, your month depends on who happens to call. Referrals are great, but you can\'t turn them up when the calendar is empty. A paid channel gives you a dial.'});
+    if(A.creative === 'stock' || A.creative === 'none' || A.creative === 'photos')
+      L.push({e:'🎬', title:'Your content isn\'t selling your work', body:'People hire the crew they can see. Real video of your team on real jobs builds trust before the first call, and it is what makes ads cheaper and leads warmer.'});
+    var F = {
+      not_enough:{e:'📉', title:'Lead volume is too low', body:'Not enough of the right people are seeing you. More reach to the right postal codes with an offer worth clicking is the fastest lever.'},
+      junk:{e:'🗑️', title:'Lead quality is dragging you down', body:'Junk leads come from loose targeting and forms that are too easy to fill. Qualifying questions and real job footage filter out the tire-kickers.'},
+      wasted:{e:'🔥', title:'Ad spend with no return', body:'When ads burn money it is usually the creative or the follow-up, not the platform. Both are fixable, and both are measurable.'},
+      feast:{e:'🎢', title:'Feast-or-famine pipeline', body:'Unpredictable months mean nothing is running consistently in the background. An always-on campaign smooths out the quiet weeks.'},
+      no_tracking:{e:'🌫️', title:'You\'re flying blind', body:'If you can\'t see which ad made the phone ring, you can\'t do more of it. Tracking every lead back to its source changes every decision.'},
+      flat:{e:'🧱', title:'Growth has stalled', body:'What got you here has maxed out. Breaking the ceiling takes a new channel or a new offer, not more of the same.'}
+    };
+    if(F[A.frustration]) L.push(F[A.frustration]);
+    if(paid && ch.length === 1)
+      L.push({e:'🪢', title:'One channel carrying everything', body:'A single source of leads is a single point of failure. A second channel protects you when costs rise or the algorithm shifts.'});
+    var G = {
+      more_leads:{e:'🌊', title:'Room to open the floodgates', body:'You want volume. With the right creative and offer there is headroom in your area to add more leads without junk.'},
+      quality:{e:'🎯', title:'Tighter targeting is your unlock', body:'You want ready-to-buy leads. That comes from who sees the ad and what the ad shows them before they ever fill a form.'},
+      efficiency:{e:'💸', title:'Cost per lead can come down', body:'Better creative is the cheapest way to lower lead costs. Fresh, real footage tested every few weeks keeps costs from creeping.'},
+      predictable:{e:'📆', title:'You need an always-on system', body:'Predictability comes from campaigns that run every week of the year with a steady budget, not bursts when things get slow.'},
+      scale:{e:'🚀', title:'Ready for a scaling plan', body:'You\'re ready to grow. Scaling works when winners are identified first, then budgets rise in steps without breaking what works.'}
+    };
+    if(G[A.goal]) L.push(G[A.goal]);
+    L.push({e:'🧭', title:'No single view of your pipeline', body:'One place to see every lead, where it came from and whether it booked makes every other fix easier.'});
+    return L.slice(0,3);
+  }
+  function compute(){
+    var sc = score(), tier = TIERS.filter(function(t){ return sc <= t.max; })[0] || TIERS[TIERS.length-1];
+    var leaks = buildLeaks(), name = lead.first_name || 'there';
+    var subject = name + ', your Marketing Health Score is ' + sc + '/100';
+    var text = 'Hey ' + name + ',\n\nYour Marketing Health Score: ' + sc + '/100 (' + tier.label + ')\n\n' + tier.email +
+      '\n\nYour top 3 leaks:\n' + leaks.map(function(l,i){ return (i+1) + '. ' + l.title + '\n   ' + l.body; }).join('\n\n') +
+      '\n\nThe breakdown shows you the leaks. Fixing them is what the free strategy call is for. 15 minutes, free, no pressure, and you leave with a plan either way.\n\nBook your call: ' + BOOKING_URL + '\n\nTalk soon,\nLeadThru';
+    result = {score:sc, tier:tier, leaks:leaks, subject:subject, text:text};
+  }
+
+  /* ---------- screens ---------- */
+  function intro(){
+    show(
+      '<div class="badge">⚡ 100% free · under 60 seconds</div>' +
+      '<h1>Your free<br><em>Marketing Health</em><br>assessment</h1>' +
+      '<p class="sub">Answer a few quick questions and we\'ll build your personal Marketing Health Score, plus a breakdown of exactly where you\'re losing jobs and how to fix it.</p>' +
+      '<button class="btn" id="go">Start my free assessment <span aria-hidden="true">→</span></button>' +
+      '<p class="trust"><b>●</b> Built for home service and trades businesses across the GTA</p>', 0);
+    document.getElementById('go').onclick = function(){ question(0); };
+  }
+
+  function question(i){
+    var q = QUESTIONS[i], many = q.type === 'many', cur = A[q.id] || (many ? [] : null);
+    var grid = many || q.opts.length > 6;
+    var h = '<div class="qn">Question ' + (i+1) + ' of ' + QUESTIONS.length + '</div><h2>' + esc(q.q) + '</h2>' +
+      '<p class="sub">' + esc(q.sub || '') + '</p><div class="opts' + (grid ? ' grid' : '') + '">';
+    q.opts.forEach(function(o){
+      var sel = many ? cur.indexOf(o.v) > -1 : cur === o.v;
+      h += '<button type="button" class="opt' + (sel ? ' sel' : '') + '" data-v="' + esc(o.v) + '" aria-pressed="' + sel + '">' +
+        '<span class="em" aria-hidden="true">' + o.e + '</span><span>' + esc(o.t) + '</span>' + (many ? '<span class="ck"></span>' : '') + '</button>';
+    });
+    h += '</div>' + (many ? '<div class="hint" id="hint"></div>' : '') + '<div class="row">' +
+      '<button class="btn ghost" id="back" aria-label="Back">←</button>' +
+      (many ? '<button class="btn" id="next">Continue <span aria-hidden="true">→</span></button>' : '') + '</div>';
+    show(h, Math.round(i / QUESTIONS.length * 70));
+
+    var locked = false;
+    function advance(){ if(i + 1 < QUESTIONS.length) question(i + 1); else analyzing(); }
+    [].forEach.call(stage.querySelectorAll('.opt'), function(b){
+      b.onclick = function(){
+        var v = b.getAttribute('data-v'), o = optOf(q, v);
+        if(!many){
+          if(locked) return; locked = true;
+          A[q.id] = v;
+          [].forEach.call(stage.querySelectorAll('.opt'), function(x){ x.classList.remove('sel'); });
+          b.classList.add('sel');
+          setTimeout(advance, 320);
+          return;
+        }
+        var list = A[q.id] = (A[q.id] || []).slice(), at = list.indexOf(v);
+        if(at > -1) list.splice(at,1);
+        else if(o.only) list.splice(0, list.length, v);
+        else{ list.push(v); q.opts.forEach(function(x){ if(x.only){ var k = list.indexOf(x.v); if(k > -1) list.splice(k,1); } }); }
+        A[q.id] = list;
+        [].forEach.call(stage.querySelectorAll('.opt'), function(x){
+          var on = list.indexOf(x.getAttribute('data-v')) > -1;
+          x.classList.toggle('sel', on); x.setAttribute('aria-pressed', on);
+        });
+        document.getElementById('hint').textContent = '';
+      };
+    });
+    document.getElementById('back').onclick = function(){ if(i === 0) intro(); else question(i - 1); };
+    if(many) document.getElementById('next').onclick = function(){
+      if(!(A[q.id] || []).length){ document.getElementById('hint').textContent = 'Pick at least one.'; return; }
+      advance();
+    };
+  }
+
+  function analyzing(){
+    var steps = ['Reading your lead sources','Benchmarking against your trade','Pinpointing where jobs are leaking','Calculating your Marketing Health Score'];
+    show('<div class="spin"></div><h2>Building your report…</h2><ul class="checks">' +
+      steps.map(function(s){ return '<li>' + s + '</li>'; }).join('') + '</ul>', 75);
+    var li = stage.querySelectorAll('.checks li'), n = 0;
+    var t = setInterval(function(){
+      if(n < li.length){ li[n++].classList.add('ok'); return; }
+      clearInterval(t); contact();
+    }, 700);
+  }
+
+  function contact(){
+    show(
+      '<div class="badge">Your score is ready</div>' +
+      '<h2>Where should we send your score?</h2>' +
+      '<p class="sub">Your Marketing Health Score is ready. We\'ll email it to you with your full breakdown.</p>' +
+      '<form class="form" id="f" novalidate>' +
+      '<input name="first_name" placeholder="First name" autocomplete="given-name" value="' + esc(lead.first_name) + '">' +
+      '<input name="email" type="email" placeholder="you@business.com" autocomplete="email" inputmode="email" value="' + esc(lead.email) + '">' +
+      '<input name="phone" type="tel" placeholder="Phone number" autocomplete="tel" inputmode="tel" value="' + esc(lead.phone) + '">' +
+      '<input name="business_name" placeholder="Business name" autocomplete="organization" value="' + esc(lead.business_name) + '">' +
+      '<div class="hint" id="hint"></div>' +
+      '<div class="row" style="margin-top:6px"><button type="button" class="btn ghost" id="back" aria-label="Back">←</button>' +
+      '<button class="btn" type="submit">Get my score <span aria-hidden="true">→</span></button></div></form>' +
+      '<p class="fine">No spam. Just your score and a real breakdown, straight to your inbox.</p>', 80);
+    var f = document.getElementById('f');
+    document.getElementById('back').onclick = function(){ question(QUESTIONS.length - 1); };
+    f.oninput = function(e){ e.target.classList.remove('bad'); };
+    f.onsubmit = function(e){
+      e.preventDefault();
+      var ok = true, v = {};
+      [].forEach.call(f.querySelectorAll('input'), function(inp){
+        var val = inp.value.trim(), good = !!val;
+        if(inp.name === 'email') good = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
+        if(inp.name === 'phone') good = val.replace(/\D/g,'').length >= 10;
+        inp.classList.toggle('bad', !good); if(!good) ok = false; v[inp.name] = val;
+      });
+      if(!ok){ document.getElementById('hint').textContent = 'Please fill in all four fields so we can send your score.'; return; }
+      lead = v; compute(); send('quiz_completed'); reveal();
+    };
+  }
+
+  function reveal(){
+    show(
+      '<div class="big">📬</div>' +
+      '<h2>Your score is on its way, ' + esc(lead.first_name) + '.</h2>' +
+      '<p class="sub">We just sent your Marketing Health Score and full breakdown to <b style="color:var(--white)">' + esc(lead.email) + '</b>. It should land in the next couple of minutes.</p>' +
+      '<div class="final" id="final"><div class="badge">🔒 Final step · you\'re 90% done</div>' +
+      '<h2>Finish with a <em>free 15-minute strategy call</em></h2>' +
+      '<p class="sub">Your score shows where the leaks are. On the call we walk through your results and map out the fix for ' + esc(lead.business_name) + '. Pick a time below to complete your assessment.</p>' +
+      '<div id="calbox"><div class="calload"><div class="spin" style="margin:0 auto"></div>Loading the calendar…<br><a href="' + BOOKING_URL + '" target="_blank" rel="noopener">Or open it in a new tab</a></div></div>' +
+      '<button class="notnow" id="notnow">Not now</button></div>', 90);
+    document.getElementById('notnow').onclick = confirmLeave;
+    loadCal();
+  }
+
+  function confirmLeave(){
+    var m = document.createElement('div');
+    m.className = 'modal'; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true');
+    m.innerHTML = '<div class="mbox"><div class="big">✋</div>' +
+      '<h2>Sure you want to leave without booking?</h2>' +
+      '<p class="sub">It\'s just <b style="color:var(--white)">15 minutes</b> and it\'s <b style="color:var(--white)">100% free</b>. We go through your score together and show you exactly how to plug the leaks, so you leave with a real plan whether we work together or not.</p>' +
+      '<div class="mrow"><button class="btn" id="mstay">📅 Book my free call</button>' +
+      '<button class="notnow" id="mleave">Leave without booking</button></div></div>';
+    document.body.appendChild(m);
+    function close(){ m.remove(); }
+    document.getElementById('mstay').onclick = function(){ close(); var f = document.getElementById('final'); if(f) f.scrollIntoView({behavior:'smooth',block:'start'}); };
+    document.getElementById('mleave').onclick = function(){ close(); send('call_declined'); later(); };
+    m.onclick = function(e){ if(e.target === m) close(); };
+    document.getElementById('mstay').focus();
+  }
+
+  function later(){
+    show(
+      '<div class="big">👋</div>' +
+      '<h2>No problem, ' + esc(lead.first_name) + '.</h2>' +
+      '<p class="sub">Your Marketing Health Score and breakdown are in your inbox at ' + esc(lead.email) + '. If it\'s not there in a few minutes, check spam or promotions.</p>' +
+      '<div class="final"><div class="badge">⏳ Assessment 90% complete</div>' +
+      '<h2>Changed your mind?</h2>' +
+      '<p class="sub">The free 15-minute strategy call is the last step. You can book it right now, or use the link in your email any time.</p>' +
+      '<button class="btn" id="fin">Book my free call <span aria-hidden="true">→</span></button></div>', 90);
+    document.getElementById('fin').onclick = function(){ reveal(); setTimeout(function(){ var f = document.getElementById('final'); if(f) f.scrollIntoView({behavior:'smooth',block:'start'}); }, 400); };
+  }
+
+  function done(){
+    if(booked) return; booked = true;
+    send('call_booked');
+    show(
+      '<div class="big">🎉</div>' +
+      '<div class="badge">✅ Assessment 100% complete</div>' +
+      '<h2>You\'re booked, ' + esc(lead.first_name) + '.</h2>' +
+      '<p class="sub">Your strategy call is locked in and a calendar invite is on its way to ' + esc(lead.email) + '. Your Marketing Health Score is in your inbox too, and we\'ll come prepared with a plan built around it.</p>' +
+      '<p class="sub">Before the call: have a rough idea of your monthly ad budget and the jobs you most want more of.</p>', 100);
+  }
+
+  /* ---------- Cal.com inline booking ---------- */
+  function loadCal(){
+    var link = BOOKING_URL.replace(/^https?:\/\/(app\.)?cal\.com\//,''), box = document.getElementById('calbox');
+    if(!box) return;
+    (function (C, A, L) { var p = function (a, ar) { a.q.push(ar); }; var d = C.document; C.Cal = C.Cal || function () { var cal = C.Cal; var ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { var api = function () { p(api, arguments); }; var namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+    var ns = 'ltq' + Date.now().toString(36);
+    Cal('init', ns, {origin:'https://app.cal.com'});
+    var cfg = {layout:'month_view', theme:'dark', name:lead.first_name, email:lead.email,
+      notes:'Marketing Health Score: ' + result.score + '/100 (' + result.tier.label + ') · ' + lead.business_name};
+    Cal.ns[ns]('inline', {elementOrSelector:'#calbox', calLink:link, config:cfg});
+    Cal.ns[ns]('ui', {theme:'dark', cssVarsPerTheme:{dark:{'cal-brand':'#7CC521'}}, hideEventTypeDetails:false, layout:'month_view'});
+    Cal.ns[ns]('on', {action:'linkReady', callback:function(){ var l = box.querySelector('.calload'); if(l) l.style.display = 'none'; }});
+    Cal.ns[ns]('on', {action:'bookingSuccessful', callback:done});
+    Cal.ns[ns]('on', {action:'bookingSuccessfulV2', callback:done});
+  }
+
+  intro();
+})();
+</script>
+</body>
+</html>
