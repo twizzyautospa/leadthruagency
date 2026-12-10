@@ -601,6 +601,9 @@ footer{border-top:1px solid var(--rule);padding:38px 0 34px;background:var(--pan
 @keyframes xpulse{0%{box-shadow:0 0 0 0 rgba(124,197,33,.55)}80%,100%{box-shadow:0 0 0 16px rgba(124,197,33,0)}}
 @media (max-width:640px){.xcard{margin-top:28px;border-radius:14px}.xbig{padding:12px;gap:10px}.xbig i{width:42px;height:42px}.xbig svg{width:19px;height:19px}.xbig b{font-size:15px}.xbig small{font-size:12px}}
 @media (prefers-reduced-motion:reduce){.xbig i{animation:none}}
+
+/* packages without prices: tighten the gap under the plan name */
+.plan h3+.pfor{margin-top:0}
 </style>
 </head>
 <body>
@@ -614,7 +617,7 @@ footer{border-top:1px solid var(--rule);padding:38px 0 34px;background:var(--pan
     </a>
     <div class="navr">
       <a class="lnk" href="#how">How it works</a>
-      <a class="lnk" href="#pricing">Pricing</a>
+      <a class="lnk" href="#pricing">Packages</a>
       <a class="lnk" href="#faq">FAQ</a>
       <a class="btn sm" data-book href="#apply">See if we're a fit</a>
     </div>
@@ -934,7 +937,7 @@ footer{border-top:1px solid var(--rule);padding:38px 0 34px;background:var(--pan
 <section class="divider" id="pricing">
   <div class="wrap">
     <div class="sechead rv">
-      <p class="eyebrow"><svg viewBox="0 0 100 100"><path d="M22 8 L40 18 L40 62 L64 62 L64 44 L92 68 L64 92 L64 74 L22 74 Z" fill="#7CC521"/></svg>Pricing</p>
+      <p class="eyebrow"><svg viewBox="0 0 100 100"><path d="M22 8 L40 18 L40 62 L64 62 L64 44 L92 68 L64 92 L64 74 L22 74 Z" fill="#7CC521"/></svg>Packages</p>
       <h2>Pick how much we take off your plate</h2>
       <p class="lede">Flat monthly fee. Ad budget is separate and goes straight to Meta on your own card — we never
       touch it and never take a cut of it.</p>
@@ -944,7 +947,6 @@ footer{border-top:1px solid var(--rule);padding:38px 0 34px;background:var(--pan
       <div class="plan rv">
         <div class="pname">Tier 01</div>
         <h3>Ads Managed + Ad Video</h3>
-        <div class="price">$1,800<span>/mo</span></div>
         <p class="pfor">We come out for one shoot day a month, cut your ads from it, and run them on Meta every day.</p>
         <ul>
           <li><svg viewBox="0 0 100 100"><path d="M22 8 L40 18 L40 62 L64 62 L64 44 L92 68 L64 92 L64 74 L22 74 Z" fill="#7CC521"/></svg>Full Meta campaign build</li>
@@ -963,7 +965,6 @@ footer{border-top:1px solid var(--rule);padding:38px 0 34px;background:var(--pan
         <div class="badge">Most popular</div>
         <div class="pname">Tier 02</div>
         <h3>Ads + Content</h3>
-        <div class="price">$3,350<span>/mo</span></div>
         <p class="pfor">The full system. Three shoot days a month, then we run it as ads and hand you the content.</p>
         <ul>
           <li class="hl"><svg viewBox="0 0 100 100"><path d="M22 8 L40 18 L40 62 L64 62 L64 44 L92 68 L64 92 L64 74 L22 74 Z" fill="#7CC521"/></svg>Everything in Ads Managed + Ad Video</li>
@@ -979,7 +980,6 @@ footer{border-top:1px solid var(--rule);padding:38px 0 34px;background:var(--pan
       <div class="plan rv">
         <div class="pname">Tier 03</div>
         <h3>Content</h3>
-        <div class="price">$1,800<span>/mo</span></div>
         <p class="pfor">No ads. We come out twice a month, film your work, and hand you a month of content for your own pages.</p>
         <ul>
           <li class="hl"><svg viewBox="0 0 100 100"><path d="M22 8 L40 18 L40 62 L64 62 L64 44 L92 68 L64 92 L64 74 L22 74 Z" fill="#7CC521"/></svg>2 on-site shoot days a month</li>
