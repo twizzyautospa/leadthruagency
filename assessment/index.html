@@ -166,6 +166,16 @@ footer{position:relative;z-index:1;text-align:center;color:var(--muted-2);font-s
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','4636130949992132');
+fbq('track','PageView');
+</script>
 </head>
 <body>
 
@@ -502,6 +512,7 @@ var QUESTIONS = [
 
   function done(){
     if(booked) return; booked = true;
+    if(window.fbq) fbq('track','Schedule');   // Meta Pixel: completed Cal.com booking only, once, no personal data
     send('call_booked');
     show(
       '<div class="big">🎉</div>' +
