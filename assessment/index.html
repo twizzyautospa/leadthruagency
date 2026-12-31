@@ -271,7 +271,7 @@ var QUESTIONS = [
 (function(){
   var stage = document.getElementById('stage'), bar = document.getElementById('bar'), pctn = document.getElementById('pctn');
   var A = {};                       // answers by question id
-  var lead = {}, result = null, booked = false, calLoaded = false;
+  var lead = {}, result = null, booked = false, calLoaded = false, submitted = false;
   var leadId = 'lt_' + Date.now().toString(36) + Math.random().toString(36).slice(2,8);
   var utm = {};
   try{ new URLSearchParams(location.search).forEach(function(v,k){ if(/^(utm_|fbclid|gclid)/.test(k)) utm[k] = v; }); }catch(e){}
@@ -289,7 +289,7 @@ var QUESTIONS = [
   }
 
   /* ---------- webhook ---------- */
-  function send(event, extra){
+  function send(event, extra, onSent){
     var data = {
       event:event, lead_id:leadId, source:'leadthru-assessment', page:location.origin + location.pathname,
       submitted_at:new Date().toISOString(),
@@ -309,7 +309,14 @@ var QUESTIONS = [
     if(!WEBHOOK_URL){ console.warn('[LeadThru assessment] No WEBHOOK_URL set, nothing sent. Payload:', data); return; }
     var body = JSON.stringify(data);
     fetch(WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:body,keepalive:true})
-      .catch(function(){ try{ fetch(WEBHOOK_URL,{method:'POST',mode:'no-cors',body:body,keepalive:true}); }catch(e){} });
+      .then(function(r){ if(r.ok && onSent) onSent(); })
+      .catch(function(){ try{ fetch(WEBHOOK_URL,{method:'POST',mode:'no-cors',body:body,keepalive:true}).then(function(){ if(onSent) onSent(); }).catch(function(){}); }catch(e){} });
+  }
+
+  /* Meta Pixel: fires once per person, only after the form has been sent to the CRM. No personal data. */
+  function trackApplication(){
+    try{ if(localStorage.getItem('lt_application_sent')) return; localStorage.setItem('lt_application_sent','1'); }catch(e){}
+    if(window.fbq) fbq('track','SubmitApplication');
   }
 
   /* ---------- scoring ---------- */
@@ -464,7 +471,8 @@ var QUESTIONS = [
         inp.classList.toggle('bad', !good); if(!good) ok = false; v[inp.name] = val;
       });
       if(!ok){ document.getElementById('hint').textContent = 'Please fill in all four fields so we can send your score.'; return; }
-      lead = v; compute(); send('quiz_completed'); reveal();
+      if(submitted) return; submitted = true;          // block double submits
+      lead = v; compute(); send('quiz_completed', null, trackApplication); reveal();
     };
   }
 
